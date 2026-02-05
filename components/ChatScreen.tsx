@@ -46,12 +46,13 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ messages, setMessages, o
         timestamp: Date.now() + 1
       };
       setMessages(prev => [...prev, aiMsg]);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error(error);
+      const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
       const errorMsg: Message = {
          id: (Date.now() + 1).toString(),
          role: MessageRole.MODEL,
-         text: "Error communicating with the reviewer persona. Please try again.",
+         text: `Error: ${errorMessage}`,
          timestamp: Date.now() + 1
       };
       setMessages(prev => [...prev, errorMsg]);

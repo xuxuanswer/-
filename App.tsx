@@ -37,9 +37,10 @@ export default function App() {
       
       setMessages([initialMessage]);
       setAppState(AppState.ANALYSIS);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error("Analysis failed", error);
-      alert("Analysis failed. Please try fewer papers or check your API key.");
+      const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
+      alert(`Analysis failed: ${errorMessage}`);
     } finally {
       setIsProcessing(false);
     }
